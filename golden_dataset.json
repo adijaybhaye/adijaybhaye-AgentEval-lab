@@ -1,0 +1,26 @@
+[
+  {
+    "id": "Q001",
+    "category": "Python",
+    "question": "What is Python?",
+    "expected_answer": "Python is a high-level, interpreted programming language.",
+    "difficulty": "easy",
+    "marks": 5
+  },
+  {
+    "id": "Q002",
+    "category": "AI",
+    "question": "What is Artificial Intelligence?",
+    "expected_answer": "Artificial Intelligence is the ability of machines to perform tasks that normally require human intelligence.",
+    "difficulty": "easy",
+    "marks": 5
+  },
+  {
+    "id": "Q003",
+    "category": "Python",
+    "question": "What is a Python list?",
+    "expected_answer": "A list is an ordered and mutable collection of elements in Python.",
+    "difficulty": "easy",
+    "marks": 5
+  }
+]

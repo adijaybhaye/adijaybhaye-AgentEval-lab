@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050d0b">
+<title>AgentEval Lab | AI Evaluation Platform</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg-0:#050d0b;
+--bg-1:#08140f;
+--card:#0d1f18;
+--card-2:#11281f;
+--border:#1b3a2d;
+--text:#e6f5ee;
+--muted:#8fb0a2;
+--accent:#10b981;
+--accent-2:#34d399;
+--danger:#fb7185;
+--warning:#fbbf24;
+--shadow:0 15px 40px rgba(0,0,0,.22);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background:
+radial-gradient(ellipse at 10% 0%,rgba(16,185,129,.10),transparent 35%),
+radial-gradient(ellipse at 90% 20%,rgba(52,211,153,.06),transparent 30%),
+var(--bg-0);
+color:var(--text);
+padding:30px;
+min-height:100vh;
+line-height:1.6;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+margin-bottom:30px;
+padding:25px;
+background:linear-gradient(135deg,#0d2119,#091610);
+border:1px solid var(--border);
+border-radius:18px;
+box-shadow:var(--shadow);
+}
+
+h1{
+font-family:'Caveat',cursive;
+font-size:clamp(48px,7vw,76px);
+font-weight:700;
+letter-spacing:0;
+line-height:1.1;
+color:var(--accent-2);
+}
+
+header p{
+font-family:'Caveat',cursive;
+font-size:clamp(23px,4vw,36px);
+font-weight:500;
+color:var(--accent-2);
+line-height:1.5;
+margin-top:8px;
+}
+
+.status{
+background:rgba(16,185,129,.12);
+color:var(--accent-2);
+border:1px solid rgba(52,211,153,.25);
+padding:9px 15px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+white-space:nowrap;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:16px;
+margin-bottom:25px;
+}
+
+.card{
+background:linear-gradient(145deg,var(--card-2),var(--card));
+border:1px solid var(--border);
+padding:22px;
+border-radius:15px;
+min-width:0;
+transition:.25s ease;
+}
+
+.card:hover{
+transform:translateY(-3px);
+border-color:rgba(52,211,153,.45);
+}
+
+.card p{
+color:var(--muted);
+font-size:13px;
+font-weight:500;
+}
+
+.card h2{
+font-family:'Space Grotesk',sans-serif;
+color:var(--accent-2);
+font-size:34px;
+margin-top:12px;
+font-weight:700;
+}
+
+.panel{
+background:linear-gradient(145deg,rgba(17,40,31,.96),rgba(9,22,16,.98));
+border:1px solid var(--border);
+padding:25px;
+border-radius:17px;
+margin-bottom:22px;
+box-shadow:var(--shadow);
+}
+
+.panel h3{
+font-family:'Space Grotesk',sans-serif;
+font-size:19px;
+font-weight:700;
+margin-bottom:13px;
+color:var(--text);
+}
+
+.panel .muted{
+color:var(--muted);
+font-size:13px;
+margin-bottom:12px;
+}
+
+label{
+display:block;
+color:#b9d6c8;
+font-size:13px;
+font-weight:600;
+margin-top:16px;
+margin-bottom:5px;
+}
+
+input,textarea,select{
+display:block;
+width:100%;
+padding:13px 15px;
+margin:8px 0;
+background:#07130e;
+color:var(--text);
+border:1px solid #294b3b;
+border-radius:9px;
+font-family:'Plus Jakarta Sans',sans-serif;
+font-size:14px;
+outline:none;
+transition:border-color .2s,box-shadow .2s;
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(16,185,129,.12);
+}
+
+input::placeholder,textarea::placeholder{
+color:#638273;
+}
+
+textarea{
+min-height:105px;
+resize:vertical;
+line-height:1.6;
+}
+
+select{
+cursor:pointer;
+}
+
+button{
+background:linear-gradient(135deg,#059669,#10b981);
+color:#03130c;
+border:1px solid rgba(52,211,153,.3);
+padding:12px 19px;
+border-radius:9px;
+cursor:pointer;
+margin:10px 8px 0 0;
+font-family:'Plus Jakarta Sans',sans-serif;
+font-size:13px;
+font-weight:700;
+transition:all .2s ease;
+}
+
+button:hover{
+background:linear-gradient(135deg,#10b981,#34d399);
+transform:translateY(-1px);
+box-shadow:0 5px 18px rgba(16,185,129,.16);
+}
+
+button:active{
+transform:scale(.98);
+}
+
+button:disabled{
+opacity:.55;
+cursor:not-allowed;
+transform:none;
+box-shadow:none;
+}
+
+.secondary{
+background:#18372a;
+color:#bcebd2;
+border-color:#315b46;
+}
+
+.secondary:hover{
+background:#24513b;
+}
+
+.result-box{
+background:#081710;
+border:1px solid #244b38;
+border-radius:12px;
+padding:19px;
+margin-top:15px;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+
+.result-box h3{
+color:var(--accent-2);
+margin-bottom:12px;
+font-size:16px;
+}
+
+.result-box p{
+white-space:pre-line;
+color:#c5dfd2;
+font-size:13px;
+padding:5px 0;
+}
+
+.question-card{
+margin-bottom:13px;
+}
+
+.question-card button{
+font-size:12px;
+padding:9px 14px;
+}
+
+#evaluationResult{
+margin-top:15px;
+}
+
+#message{
+margin-top:15px;
+color:var(--accent-2);
+font-size:13px;
+}
+
+.category{
+margin-bottom:19px;
+}
+
+.bar{
+background:#1a3528;
+height:11px;
+border-radius:20px;
+overflow:hidden;
+margin-top:9px;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#059669,#34d399);
+border-radius:20px;
+transition:width .5s ease;
+}
+
+hr{
+border:0;
+border-top:1px solid var(--border);
+margin:25px 0;
+}
+
+.history-table-wrap{
+width:100%;
+overflow-x:auto;
+margin-top:15px;
+}
+
+.history-table{
+width:100%;
+border-collapse:collapse;
+min-width:550px;
+font-size:13px;
+}
+
+.history-table th,
+.history-table td{
+padding:13px;
+text-align:left;
+border-bottom:1px solid var(--border);
+}
+
+.history-table th{
+color:var(--accent-2);
+font-weight:700;
+background:#10251b;
+}
+
+.history-table td{
+color:#c5dfd2;
+}
+
+.history-table tr:hover td{
+background:rgba(16,185,129,.05);
+}
+
+.pass-status{
+color:var(--accent-2);
+font-weight:700;
+}
+
+.fail-status{
+color:var(--danger);
+font-weight:700;
+}
+
+footer{
+text-align:center;
+color:#668777;
+margin-top:35px;
+padding:20px;
+font-size:12px;
+border-top:1px solid var(--border);
+}
+
+::selection{
+background:rgba(16,185,129,.3);
+color:white;
+}
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb{
+background:#24513b;
+border-radius:20px;
+}
+
+@media(max-width:700px){
+body{
+padding:16px;
+}
+
+header{
+align-items:flex-start;
+flex-direction:column;
+padding:20px;
+}
+
+.cards{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px;
+}
+
+.card{
+padding:16px;
+}
+
+.card h2{
+font-size:27px;
+}
+
+.panel{
+padding:19px;
+}
+}
+
+@media(max-width:380px){
+body{
+padding:11px;
+}
+
+.cards{
+grid-template-columns:1fr 1fr;
+}
+
+.card{
+padding:13px;
+}
+
+.card h2{
+font-size:24px;
+}
+
+.panel{
+padding:15px;
+}
+
+button{
+padding:11px 13px;
+font-size:12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<h1>AgentEval Lab</h1>
+<p>Evaluate AI answers with a baseline engine and Groq AI. ✨</p>
+</div>
+<div class="status">● System Ready</div>
+</header>
+
+<section class="cards">
+<div class="card"><p>Total Evaluations</p><h2 id="total">--</h2></div>
+<div class="card"><p>Average Score</p><h2 id="average">--</h2></div>
+<div class="card"><p>Passed</p><h2 id="passed">--</h2></div>
+<div class="card"><p>Failed</p><h2 id="failed">--</h2></div>
+</section>
+
+<section class="panel">
+<h3>Golden Dataset</h3>
+<p class="muted">Use the benchmark questions to test the original evaluation engine.</p>
+<div id="questionList">Loading questions...</div>
+</section>
+
+<section class="panel">
+<h3>Benchmark Evaluation</h3>
+
+<label>Select Dataset Question</label>
+<select id="datasetQuestion">
+<option value="">Loading questions...</option>
+</select>
+
+<label>Student Answer</label>
+<textarea id="datasetAnswer" placeholder="Write your answer here..."></textarea>
+
+<button id="datasetBaselineButton" onclick="evaluateDatasetBaseline()">Baseline Benchmark</button>
+<button id="datasetAIButton" onclick="evaluateDatasetAI()">Groq AI Benchmark</button>
+</section>
+
+<hr>
+
+<section class="panel">
+<h3>Baseline Evaluation</h3>
+<p class="muted">Custom question evaluation using keyword matching. A reference answer is required.</p>
+
+<label>Question</label>
+<textarea id="baselineQuestion" placeholder="Enter any question..."></textarea>
+
+<label>Reference Answer</label>
+<textarea id="baselineReference" placeholder="Enter the expected/reference answer..."></textarea>
+
+<label>Student Answer</label>
+<textarea id="baselineAnswer" placeholder="Enter the student's answer..."></textarea>
+
+<label>Maximum Marks</label>
+<input id="baselineMarks" type="number" value="5" min="1" max="100">
+
+<button id="baselineButton" onclick="evaluateBaseline()">Evaluate with Baseline</button>
+</section>
+
+<section class="panel">
+<h3>Groq AI Evaluation</h3>
+<p class="muted">Evaluate any custom question using Groq AI and a reference answer.</p>
+
+<label>Question</label>
+<textarea id="groqQuestion" placeholder="Enter any question..."></textarea>
+
+<label>Reference Answer</label>
+<textarea id="groqReference" placeholder="Enter the expected/reference answer..."></textarea>
+
+<label>Student Answer</label>
+<textarea id="groqAnswer" placeholder="Enter the student's answer..."></textarea>
+
+<label>Maximum Marks</label>
+<input id="groqMarks" type="number" value="5" min="1" max="100">
+
+<button id="groqButton" onclick="evaluateGroq()">Evaluate with Groq AI</button>
+</section>
+
+<section class="panel">
+<h3>Custom AI Evaluation</h3>
+<p class="muted">Evaluate any question. Reference answer is optional.</p>
+
+<label>Question</label>
+<textarea id="customQuestion" placeholder="Enter any question..."></textarea>
+
+<label>Reference Answer (Optional)</label>
+<textarea id="expectedAnswer" placeholder="Enter reference answer if available..."></textarea>
+
+<label>Student Answer</label>
+<textarea id="customAnswer" placeholder="Write the student's answer..."></textarea>
+
+<label>Maximum Marks</label>
+<input id="customMarks" type="number" value="5" min="1" max="100">
+
+<button id="customButton" onclick="evaluateCustom()">Evaluate Custom Answer with AI</button>
+</section>
+
+<section class="panel">
+<h3>Evaluation Result</h3>
+<div id="evaluationResult">Your evaluation results will appear here.</div>
+</section>
+
+<section class="panel">
+<h3>Category Performance</h3>
+<div id="categories">No report loaded.</div>
+<button onclick="refreshDashboard()">Refresh Dashboard</button>
+<button class="secondary" onclick="openReport()">View JSON Report</button>
+<p id="message"></p>
+</section>
+
+<section class="panel">
+<h3>Evaluation History</h3>
+<p class="muted">Live evaluation records retrieved from SQL Server.</p>
+
+<div class="history-table-wrap">
+<table class="history-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Score</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="historyBody">
+<tr>
+<td colspan="5">Loading evaluation history...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>AgentEval Lab | Developed by Aditya Jaybhaye</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function getAPI(path){
+    const response = await fetch(path);
+    const data = await response.json();
+
+    if(!response.ok){
+        throw new Error(data.detail || data.error || "API request failed");
+    }
+
+    return data;
+}
+
+async function postAPI(path,body){
+    const response = await fetch(path,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(body)
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || data.error){
+        throw new Error(
+            data.details || data.error || data.detail || "API request failed"
+        );
+    }
+
+    return data;
+}
+
+function showResult(title,data){
+    const box = document.createElement("div");
+    box.className = "result-box";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    box.appendChild(heading);
+
+    const evaluation = data.evaluation || data;
+
+    const fields = [
+        ["Question",evaluation.question],
+        ["Question ID",evaluation.question_id],
+        ["Evaluation Type",data.evaluation_type || evaluation.evaluation_type],
+        ["Score",evaluation.score_percentage !== undefined ? evaluation.score_percentage + "%" : null],
+        ["Marks",evaluation.earned_marks !== undefined ? evaluation.earned_marks + " / " + evaluation.total_marks : null],
+        ["Feedback",evaluation.feedback],
+        ["Strengths",Array.isArray(evaluation.strengths) ? evaluation.strengths.join(", ") : null],
+        ["Missing Points",Array.isArray(evaluation.missing_points) ? evaluation.missing_points.join(", ") : null],
+        ["Matched Words",Array.isArray(evaluation.matched_words) ? evaluation.matched_words.join(", ") : null],
+        ["Missing Keywords",Array.isArray(evaluation.missing_words) ? evaluation.missing_words.join(", ") : null],
+        ["Category",evaluation.category],
+        ["PII Protection",data.pii_protection || evaluation.pii_protection]
+    ];
+
+    fields.forEach(([label,value])=>{
+        if(value === undefined || value === null || value === "") return;
+
+        const p = document.createElement("p");
+        p.textContent = label + ": " + value;
+        box.appendChild(p);
+    });
+
+    $("evaluationResult").replaceChildren(box);
+
+    box.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+    });
+}
+
+function showError(error){
+    $("evaluationResult").textContent = "Error: " + error.message;
+}
+
+function getCustomPayload(prefix){
+    const question = $(prefix+"Question").value.trim();
+    const answer = $(prefix+"Answer").value.trim();
+
+    const expected_answer = $(
+        prefix === "custom" ? "expectedAnswer" : prefix+"Reference"
+    ).value.trim();
+
+    const marks = Number($(prefix+"Marks").value);
+
+    if(!question || !answer){
+        throw new Error("Enter question and student answer.");
+    }
+
+    if(!Number.isInteger(marks) || marks < 1 || marks > 100){
+        throw new Error("Marks must be between 1 and 100.");
+    }
+
+    return {
+        question,
+        answer,
+        expected_answer,
+        marks
+    };
+}
+
+async function runButton(buttonId,buttonText,action){
+    const button = $(buttonId);
+
+    try{
+        button.disabled = true;
+        button.textContent = "Evaluating...";
+
+        await action();
+
+        await refreshDashboard();
+
+    }catch(error){
+        showError(error);
+
+    }finally{
+        button.disabled = false;
+        button.textContent = buttonText;
+    }
+}
+
+// -----------------------------
+// LOAD GOLDEN DATASET
+// -----------------------------
+
+async function loadQuestions(){
+    try{
+        const questions = await getAPI("/questions");
+
+        const container = $("questionList");
+        const selector = $("datasetQuestion");
+
+        container.innerHTML = "";
+        selector.innerHTML = "";
+
+        questions.forEach(q=>{
+            const option = document.createElement("option");
+
+            option.value = q.id;
+            option.textContent = q.id + " - " + q.question;
+
+            selector.appendChild(option);
+
+            const item = document.createElement("div");
+            item.className = "result-box question-card";
+
+            const title = document.createElement("p");
+            title.textContent = q.id + " | " + q.category + " | " + q.marks + " marks";
+
+            const question = document.createElement("p");
+            question.textContent = q.question;
+
+            const button = document.createElement("button");
+            button.textContent = "Select Question";
+
+            button.onclick = ()=>{
+                selector.value = q.id;
+                $("datasetAnswer").focus();
+            };
+
+            item.append(title,question,button);
+            container.appendChild(item);
+        });
+
+        if(!questions.length){
+            container.textContent = "No questions found in dataset.";
+        }
+
+    }catch(error){
+        $("questionList").textContent = "Error: " + error.message;
+        $("datasetQuestion").innerHTML =
+            '<option value="">Could not load questions</option>';
+    }
+}
+
+// -----------------------------
+// CUSTOM BASELINE
+// -----------------------------
+
+async function evaluateBaseline(){
+    await runButton(
+        "baselineButton",
+        "Evaluate with Baseline",
+        async()=>{
+            const payload = getCustomPayload("baseline");
+
+            const data = await postAPI("/evaluate-custom",payload);
+
+            showResult("Custom Baseline Evaluation",data);
+        }
+    );
+}
+
+// -----------------------------
+// CUSTOM GROQ AI
+// -----------------------------
+
+async function evaluateGroq(){
+    await runButton(
+        "groqButton",
+        "Evaluate with Groq AI",
+        async()=>{
+            const payload = getCustomPayload("groq");
+
+            if(!payload.expected_answer){
+                throw new Error("Groq AI Evaluation requires a reference answer.");
+            }
+
+            const data = await postAPI("/ai-evaluate",payload);
+
+            showResult("Groq AI Evaluation",data);
+        }
+    );
+}
+
+// -----------------------------
+// CUSTOM AI
+// -----------------------------
+
+async function evaluateCustom(){
+    await runButton(
+        "customButton",
+        "Evaluate Custom Answer with AI",
+        async()=>{
+            const payload = getCustomPayload("custom");
+
+            const data = await postAPI("/ai-evaluate-custom",payload);
+
+            showResult("Custom AI Evaluation",data);
+        }
+    );
+}
+
+// -----------------------------
+// DATASET BASELINE
+// -----------------------------
+
+async function evaluateDatasetBaseline(){
+    await runButton(
+        "datasetBaselineButton",
+        "Baseline Benchmark",
+        async()=>{
+            const question_id = $("datasetQuestion").value;
+            const answer = $("datasetAnswer").value.trim();
+
+            if(!question_id || !answer){
+                throw new Error("Select a question and enter an answer.");
+            }
+
+            const data = await postAPI("/evaluate",{
+                question_id,
+                answer
+            });
+
+            showResult("Dataset Baseline Evaluation",data);
+        }
+    );
+}
+
+// -----------------------------
+// DATASET GROQ AI
+// -----------------------------
+
+async function evaluateDatasetAI(){
+    await runButton(
+        "datasetAIButton",
+        "Groq AI Benchmark",
+        async()=>{
+            const question_id = $("datasetQuestion").value;
+            const answer = $("datasetAnswer").value.trim();
+
+            if(!question_id || !answer){
+                throw new Error("Select a question and enter an answer.");
+            }
+
+            const data = await postAPI("/ai-evaluate-dataset",{
+                question_id,
+                answer
+            });
+
+            showResult("Dataset Groq AI Evaluation",data);
+        }
+    );
+}
+
+// -----------------------------
+// SQL SERVER DASHBOARD
+// -----------------------------
+
+async function refreshDashboard(){
+    try{
+        const [dashboard,report] = await Promise.all([
+            getAPI("/api/dashboard/data"),
+            getAPI("/report").catch(()=>null)
+        ]);
+
+        if(dashboard.status !== "success"){
+            throw new Error(dashboard.message || "SQL connection failed");
+        }
+
+        const evaluations = dashboard.evaluations || [];
+        const total = dashboard.total_evaluations || 0;
+
+        const average = dashboard.average_score || 0;
+
+        const passed = evaluations.filter(
+            item => Number(item.score_percentage) >= 50
+        ).length;
+
+        const failed = total - passed;
+
+        $("total").textContent = total;
+        $("average").textContent = average + "%";
+        $("passed").textContent = passed;
+        $("failed").textContent = failed;
+
+        // HISTORY TABLE
+
+        const historyBody = $("historyBody");
+        historyBody.innerHTML = "";
+
+        if(!evaluations.length){
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 5;
+            cell.textContent = "No evaluations saved yet.";
+
+            row.appendChild(cell);
+            historyBody.appendChild(row);
+
+        }else{
+            evaluations.forEach(item=>{
+                const row = document.createElement("tr");
+
+                const score = Number(item.score_percentage) || 0;
+
+                const status = score >= 50 ? "Passed" : "Failed";
+
+                const values = [
+                    item.id,
+                    item.question,
+                    score + "%",
+                    status,
+                    item.created_at
+                        ? new Date(item.created_at).toLocaleString()
+                        : "--"
+                ];
+
+                values.forEach((value,index)=>{
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value ?? "--";
+
+                    if(index === 3){
+                        cell.className = status === "Passed"
+                            ? "pass-status"
+                            : "fail-status";
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                historyBody.appendChild(row);
+            });
+        }
+
+        // CATEGORY PERFORMANCE
+
+        const categories = report?.category_performance || {};
+        const container = $("categories");
+
+        container.innerHTML = "";
+
+        for(const [name,score] of Object.entries(categories)){
+            const category = document.createElement("div");
+            category.className = "category";
+
+            const title = document.createElement("p");
+            title.textContent = name + " - " + score + "%";
+
+            const bar = document.createElement("div");
+            bar.className = "bar";
+
+            const fill = document.createElement("div");
+            fill.className = "fill";
+
+            fill.style.width =
+                Math.max(0,Math.min(100,Number(score)||0)) + "%";
+
+            bar.appendChild(fill);
+            category.append(title,bar);
+
+            container.appendChild(category);
+        }
+
+        if(!Object.keys(categories).length){
+            container.textContent = "No category data available.";
+        }
+
+        $("message").textContent =
+            "Dashboard synced successfully with SQL Server.";
+
+    }catch(error){
+        $("message").textContent =
+            "Dashboard Error: " + error.message;
+    }
+}
+
+// -----------------------------
+// JSON REPORT
+// -----------------------------
+
+async function openReport(){
+    try{
+        const data = await getAPI("/report");
+
+        const blob = new Blob(
+            [JSON.stringify(data,null,4)],
+            {type:"application/json"}
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        window.open(url,"_blank");
+
+        setTimeout(()=>{
+            URL.revokeObjectURL(url);
+        },60000);
+
+    }catch(error){
+        alert(error.message);
+    }
+}
+
+// -----------------------------
+// INITIALIZE
+// -----------------------------
+
+loadQuestions();
+refreshDashboard();
+
+</script>
+
+</body>
+</html>
